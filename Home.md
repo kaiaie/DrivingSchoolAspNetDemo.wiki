@@ -1,4 +1,4 @@
 #Contents
 
-* [Background]
-* [Architecture]
+* [[Background]]
+* [[Architecture]]
