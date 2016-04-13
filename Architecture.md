@@ -1,6 +1,6 @@
 In a nutshell, the architecture of the project is as follows:
 
-* Each page has one or more properties whose type is that of a [repository](http://en.wikipedia.org/wiki/Repository_pattern) interface.
+* Each page has one or more properties whose type is that of a [repository](http://martinfowler.com/eaaCatalog/repository.html) interface.
 * We configure the Autofac DI container to use property injection to populate the page properties with a concrete
   implementation of the relevant repository interface
 * The page surface has an `ObjectDataSource` component. We add a handler for its `ObjectCreating` event to wire the component to the relevant property (this is the only bit of boilerplate required. Theoretically, it's possible to subclass the `ObjectDataSource` to introspect its parent and do the wire-up itself.)
