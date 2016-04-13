@@ -9,4 +9,4 @@ What does this give us?
 
 * Because we're using an `ObjectDataSource`, we can test the front-end using any old CLR object, not necessarily one from a database
 
-Note that in this application, intended for a driving school employing a couple of dozen people at most, the repositories are injected directly into the page. For a larger scale application, a services layer between the front-end and data layer could be added using WCF or similar.
+Note that in this application, intended for a driving school employing a couple of dozen people at most, the repositories are injected directly into the page. For a larger scale application, a services layer between the front-end and data layer could be added using WCF or similar. Also, by injecting the repository objects directly, we're kind of assuming that all operations carried out through the UI are basic CRUD; we really need a set of "business objects" in between in which to implement more complex logic (for example, making a lesson appointment will probably involve some fairly elaborate logic to check for availablility, etc.)
