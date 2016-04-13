@@ -1,0 +1,12 @@
+In a nutshell, the architecture of the project is as follows:
+
+* Each page has one or more properties whose type is that of a [repository](http://en.wikipedia.org/wiki/Repository_pattern) interface.
+* We configure the Autofac DI container to use property injection to populate the page properties with a concrete
+  implementation of the relevant repository interface
+* The page surface has an `ObjectDataSource` component. We add a handler for its `ObjectCreating` event to wire the component to the relevant property (this is the only bit of boilerplate required. Theoretically, it's possible to subclass the `ObjectDataSource` to introspect its parent and do the wire-up itself.)
+
+What does this give us?
+
+* Because we're using an `ObjectDataSource`, we can test the front-end using any old CLR object, not necessarily one from a database
+
+Note that in this application, intended for a driving school employing a couple of dozen people at most, the repositories are injected directly into the page. For a larger scale application, a services layer between the front-end and data layer could be added using WCF or similar.
